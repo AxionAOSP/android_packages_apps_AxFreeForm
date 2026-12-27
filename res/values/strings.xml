@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AxFreeForm</string>
+
+    <string name="sidebar_title">Sidebar</string>
+    <string name="sidebar_subtitle">Quick access to apps, tools, and contacts in floating windows</string>
+    <string name="sidebar_enable_switch">Use Sidebar</string>
+    <string name="sidebar_customize_title">Shortcuts</string>
+    <string name="sidebar_customize_subtitle">Apps, tools, and contacts shown on the rail</string>
+
+    <string name="settings_more">More settings</string>
+    <string name="settings_more_subtitle">Window launch mode, notifications, and gestures</string>
+    <string name="settings_group_sidebar">Sidebar</string>
+    <string name="settings_group_windows">Floating windows</string>
+    <string name="settings_group_guide">Gestures</string>
+    <string name="sidebar_pinned_count_summary">%1$d of %2$d pinned</string>
+    <string name="pinned_shortcuts_title">Pinned</string>
+    <string name="pinned_shortcuts_empty">Select apps, tools, or contacts below to pin them</string>
+    <string name="allow_contacts_permission">Allow contacts access</string>
+    <string name="no_matching_items">No matches</string>
+
+    <string name="settings_open_app_mode">Open apps in</string>
+    <string name="settings_open_app_freeform">Floating window</string>
+    <string name="settings_open_app_freeform_desc">Launch Sidebar apps in a floating window</string>
+    <string name="settings_open_app_fullscreen">Full screen</string>
+    <string name="settings_open_app_fullscreen_desc">Launch Sidebar apps in full screen</string>
+    <string name="settings_open_app_bubble">Bubble</string>
+    <string name="settings_open_app_bubble_desc">Launch Sidebar apps as a floating bubble</string>
+
+    <string name="settings_hun_freeform_title">Notification floating window</string>
+    <string name="settings_hun_freeform_summary">Open heads-up notifications in a floating window</string>
+    <string name="settings_recent_apps_title">Recent apps</string>
+    <string name="settings_recent_apps_summary">Show recently used apps on the Sidebar</string>
+    <string name="settings_gesture_vibration_title">Haptics</string>
+    <string name="settings_gesture_vibration_summary">Vibrate on edge swipe and window snap</string>
+    <string name="settings_power_double_tap_title">Double-press power</string>
+    <string name="settings_power_double_tap_summary">Toggle Sidebar with a double power press</string>
+    <string name="settings_hide_in_game_title">Hide in GameSpace</string>
+    <string name="settings_hide_in_game_summary">Hide the edge handle while playing games</string>
+    <string name="settings_concise_caption_title">Minimal top handle</string>
+    <string name="settings_concise_caption_summary">Show only the top handle bar instead of the compact top control bar</string>
+    <string name="settings_auto_mini_outside_title">Auto-mini on outside tap</string>
+    <string name="settings_auto_mini_outside_summary">Shrink to a corner mini window when tapping outside</string>
+    <string name="settings_lock_pill_title">Lock handle position</string>
+    <string name="settings_lock_pill_summary">Prevent moving the edge handle on long-press</string>
+
+    <string name="tab_apps">Apps</string>
+    <string name="tab_tools">Tools</string>
+    <string name="tab_contacts">Contacts</string>
+    <string name="selected_shortcuts_header">Pinned (%1$d/%2$d)</string>
+    <string name="shortcuts_limit_reached">Up to %1$d shortcuts can be pinned</string>
+
+    <string name="tool_screenshot">Screenshot</string>
+    <string name="tool_partial_screenshot">Partial screenshot</string>
+    <string name="tool_translate">Translate</string>
+    <string name="tool_screen_record">Screen record</string>
+    <string name="tool_switch_last_app">Last app</string>
+    <string name="tool_recent_calls">Recent calls</string>
+    <string name="tool_home">Home</string>
+    <string name="tool_settings">Settings</string>
+    <string name="tool_all_apps">All apps</string>
+
+    <string name="button_learn_more">Gestures</string>
+    <string name="button_learn_more_subtitle">Opening, resizing, mini window, and edge tuck</string>
+    <string name="tryout_step_1_title">Open floating windows</string>
+    <string name="tryout_step_1_desc">Swipe in from the edge handle, drag an icon out of the Sidebar, or pull down an app in Recents.</string>
+    <string name="tryout_step_2_title">Window controls</string>
+    <string name="tryout_step_2_desc">Tap the top handle for Full screen, Split screen, Swap apps, Mini window, Bubble, or Close.</string>
+    <string name="tryout_step_3_title">Corner mini &amp; edge tuck</string>
+    <string name="tryout_step_3_desc">Drag to any corner for Mini window, drag to the bottom edge for Full screen, or slide past a side edge to tuck.</string>
+
+    <string name="freeform_window_back">Back</string>
+    <string name="freeform_window_menu">Window actions</string>
+    <string name="freeform_window_minimize">Minimize</string>
+    <string name="freeform_window_fullscreen">Full screen</string>
+    <string name="freeform_window_close">Close</string>
+    <string name="freeform_window_fill_screen">Fill screen</string>
+    <string name="freeform_window_left_half">Left half</string>
+    <string name="freeform_window_right_half">Right half</string>
+    <string name="freeform_window_open_fullscreen">Full screen</string>
+    <string name="freeform_window_mini">Mini window</string>
+    <string name="freeform_floating_window">Floating window</string>
+    <string name="freeform_window_split">Split screen</string>
+    <string name="freeform_split_select_app">Split screen</string>
+    <string name="freeform_window_swap">Swap apps</string>
+    <string name="freeform_release_to_fullscreen">Full screen</string>
+    <string name="remove_zone_Hint">Close</string>
+    <string name="freeform_drop_to_share">Drop to share</string>
+    <string name="sidebar_drop_to_float">Drop on an app to open</string>
+    <string name="search_shortcuts_hint">Search apps, tools, or contacts</string>
+    <string name="search_apps_hint">Search apps</string>
+</resources>

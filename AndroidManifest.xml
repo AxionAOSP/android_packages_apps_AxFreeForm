@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.axion.freeform"
+    android:sharedUserId="android.uid.system">
+
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="36" />
+
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.INTERNAL_SYSTEM_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES" />
+    <uses-permission android:name="android.permission.MANAGE_ACTIVITY_TASKS" />
+    <uses-permission android:name="android.permission.REAL_GET_TASKS" />
+    <uses-permission android:name="android.permission.START_TASKS_FROM_RECENTS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.INJECT_EVENTS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS" />
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" />
+    <uses-permission android:name="android.permission.MANAGE_USERS" />
+    <uses-permission android:name="android.permission.STATUS_BAR" />
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+
+    <protected-broadcast android:name="com.android.axion.freeform.ACTION_START_SIDEBAR" />
+    <protected-broadcast android:name="com.android.axion.freeform.ACTION_STOP_SIDEBAR" />
+
+    <application
+        android:name=".AxFreeFormApplication"
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_edge"
+        android:allowBackup="false"
+        android:directBootAware="true"
+        android:persistent="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SubSettingsBase">
+
+        <activity
+            android:name=".activity.V3SettingsActivity"
+            android:label="@string/sidebar_title"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+                <action android:name="com.android.axion.freeform.ACTION_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.V3QuickPanelSettings"
+            android:label="@string/sidebar_customize_title"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="com.android.axion.freeform.ACTION_CUSTOMIZE_SHORTCUTS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.TryoutActivity"
+            android:label="@string/button_learn_more"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <service
+            android:name=".service.FreeformMonitorService"
+            android:exported="true"
+            android:permission="android.permission.MANAGE_ACTIVITY_TASKS"
+            android:directBootAware="true"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="freeform_sidebar_overlay" />
+            <intent-filter>
+                <action android:name="com.android.axion.freeform.ACTION_LAUNCH_FREEFORM" />
+                <action android:name="com.android.axion.freeform.ACTION_LAUNCH_DESKTOP_FREEFORM" />
+                <action android:name="com.android.axion.freeform.ACTION_BRING_ALL_TO_BACK" />
+                <action android:name="com.android.axion.freeform.ACTION_SHOW_SIDEBAR" />
+                <action android:name="com.android.axion.freeform.ACTION_HIDE_SIDEBAR" />
+                <action android:name="com.android.axion.freeform.ACTION_TOGGLE_SIDEBAR" />
+                <action android:name="com.android.axion.freeform.ACTION_MINIMIZE_FREEFORM" />
+                <action android:name="com.android.axion.freeform.ACTION_RESTORE_FREEFORM" />
+                <action android:name="com.android.axion.freeform.ACTION_CLOSE_ALL_FREEFORM" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".service.ShortcutsTileService"
+            android:label="@string/sidebar_title"
+            android:icon="@drawable/ic_edge"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".receiver.FreeformBootReceiver"
+            android:exported="true"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="com.android.axion.freeform.ACTION_START_SIDEBAR" />
+                <action android:name="com.android.axion.freeform.ACTION_STOP_SIDEBAR" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name=".provider.SettingsProvider"
+            android:authorities="com.android.axion.freeform.SettingsProvider"
+            android:exported="true"
+            android:writePermission="android.permission.WRITE_SECURE_SETTINGS"
+            android:directBootAware="true" />
+
+    </application>
+</manifest>
