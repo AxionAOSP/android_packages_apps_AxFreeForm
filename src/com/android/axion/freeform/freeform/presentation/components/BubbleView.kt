@@ -88,9 +88,9 @@ fun BubbleView(
     )
     val blurEnabled = rememberFreeformBlurEnabled() && !isHovered
     val fallbackBgColor = if (isHovered) {
-        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.88f)
+        MaterialTheme.colorScheme.errorContainer
     } else {
-        AxBlurSurfaceDefaults.surfaceColor(alpha = 0.92f)
+        MaterialTheme.colorScheme.surfaceContainerHigh
     }
 
     AxBlurSurface(

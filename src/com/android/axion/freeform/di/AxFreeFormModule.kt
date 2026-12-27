@@ -19,6 +19,8 @@ package com.android.axion.freeform.di
 import android.content.Context
 import com.android.axion.freeform.data.repository.DefaultFreeformSettingsRepository
 import com.android.axion.freeform.data.repository.FreeformSettingsRepository
+import com.android.axion.freeform.freeform.data.FreeformRepository
+import com.android.axion.freeform.freeform.data.FreeformRepositoryImpl
 import com.android.axion.freeform.freeform.domain.FreeformLauncher
 import dagger.Module
 import dagger.Provides
@@ -77,6 +79,11 @@ object AxFreeFormModule {
         scope = appScope,
         ioDispatcher = ioDispatcher
     )
+
+    @Provides
+    fun provideFreeformRepository(
+        @ApplicationContext context: Context
+    ): FreeformRepository = FreeformRepositoryImpl(context)
 
     @Provides
     @Singleton
