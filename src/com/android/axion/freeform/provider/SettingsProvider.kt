@@ -124,7 +124,7 @@ class SettingsProvider : ContentProvider() {
         }
 
         fun isGamingModeActive(context: Context): Boolean {
-            return Settings.System.getIntForUser(
+            return Settings.Secure.getIntForUser(
                 context.contentResolver,
                 AxFreeformManager.SETTING_GAMING_MODE_ACTIVE,
                 0,

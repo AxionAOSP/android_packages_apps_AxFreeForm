@@ -169,6 +169,7 @@ class QuickPanelOverlay(
             if (SettingsProvider.isHideInGameEnabled(context) &&
                 SettingsProvider.isGamingModeActive(context)
             ) {
+                hidePanel()
                 removeEdgePill()
                 return@post
             }
@@ -223,6 +224,11 @@ class QuickPanelOverlay(
         mainHandler.post {
             if (!SettingsProvider.isSidebarEnabled(context)) return@post
             if (context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true) return@post
+            if (SettingsProvider.isHideInGameEnabled(context) &&
+                SettingsProvider.isGamingModeActive(context)
+            ) {
+                return@post
+            }
             hidePanelRunnable?.let { mainHandler.removeCallbacks(it) }
             hidePanelRunnable = null
             mainHandler.removeCallbacks(edgePillIdleRunnable)

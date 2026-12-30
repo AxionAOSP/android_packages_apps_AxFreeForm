@@ -435,7 +435,7 @@ class FreeformMonitorService : Hilt_FreeformMonitorService(), FreeformLauncher {
             )
         }
         resolver.registerContentObserver(
-            Settings.System.getUriFor(AxFreeformManager.SETTING_GAMING_MODE_ACTIVE),
+            Settings.Secure.getUriFor(AxFreeformManager.SETTING_GAMING_MODE_ACTIVE),
             false,
             settingsObserver
         )
