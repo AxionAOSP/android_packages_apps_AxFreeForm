@@ -341,19 +341,25 @@ object FreeformUtils {
         return list
     }
 
+    private const val PINNED_EMPTY_SENTINEL = "NONE"
+
     fun loadSelectedShortcuts(context: Context, appHelper: AppHelper): List<SettingInfo> {
         val raw = SettingsProvider.getPinnedItemsRaw(context)
-        if (!raw.isNullOrBlank()) {
-            val parsed = parsePinnedShortcuts(raw)
-            if (parsed.isNotEmpty()) {
-                val visiblePkgs = appHelper.getVisiblePackagesCached()
-                val filtered = parsed.filter { item ->
-                    item.type != SettingInfo.TYPE_APP ||
-                        visiblePkgs.isEmpty() ||
-                        item.packageName in visiblePkgs
-                }
-                return filtered.take(MAX_SHORTCUT_COUNT)
+        if (raw != null) {
+            if (raw.isBlank() || raw == PINNED_EMPTY_SENTINEL) {
+                return emptyList()
             }
+            val parsed = parsePinnedShortcuts(raw)
+            if (parsed.isEmpty()) {
+                return emptyList()
+            }
+            val visiblePkgs = appHelper.getVisiblePackagesCached()
+            val filtered = parsed.filter { item ->
+                item.type != SettingInfo.TYPE_APP ||
+                    visiblePkgs.isEmpty() ||
+                    item.packageName in visiblePkgs
+            }
+            return filtered.take(MAX_SHORTCUT_COUNT)
         }
         val installed = getInstalledLauncherApps(context, appHelper)
         val result = loadLegacyPinnedShortcuts(context, installed)
@@ -423,8 +429,12 @@ object FreeformUtils {
     }
 
     fun saveSelectedShortcuts(context: Context, items: List<SettingInfo>) {
-        val raw = items.take(MAX_SHORTCUT_COUNT)
-            .joinToString(";") { it.toStorageToken() }
+        val limited = items.take(MAX_SHORTCUT_COUNT)
+        val raw = if (limited.isEmpty()) {
+            PINNED_EMPTY_SENTINEL
+        } else {
+            limited.joinToString(";") { it.toStorageToken() }
+        }
         SettingsProvider.setPinnedItemsRaw(context, raw)
     }
 

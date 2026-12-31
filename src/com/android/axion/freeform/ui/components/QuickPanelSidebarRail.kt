@@ -173,19 +173,23 @@ internal fun SidebarRail(
         surfaceColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         tintColor = com.android.axion.blur.AxBlurSurfaceDefaults.tintColor(),
     ) {
+        val hasRailShortcuts = state.shortcuts.isNotEmpty() || state.recentApps.isNotEmpty()
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = RailVerticalPadding, horizontal = RailHorizontalPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            SidebarShortcutsList(
-                state = state,
-                actions = actions,
-                appHelper = appHelper,
-                modifier = Modifier.weight(1f, fill = false),
-            )
+            if (hasRailShortcuts) {
+                SidebarShortcutsList(
+                    state = state,
+                    actions = actions,
+                    appHelper = appHelper,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+            }
             SidebarRailFooter(
+                showTopDivider = hasRailShortcuts,
                 showAllAppsDrawer = state.showAllAppsDrawer,
                 onToggleAllAppsDrawer = actions.onToggleAllAppsDrawer,
                 onOpenCustomize = actions.onOpenCustomize,
@@ -219,13 +223,15 @@ private fun SidebarShortcutsList(
             )
         }
         if (state.recentApps.isNotEmpty()) {
-            item(key = RECENTS_DIVIDER_KEY) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = RecentsDividerPadding)
-                        .width(RailDividerWidth),
-                    thickness = RailDividerThickness,
-                    color = MaterialTheme.colorScheme.outlineVariant,
-                )
+            if (state.shortcuts.isNotEmpty()) {
+                item(key = RECENTS_DIVIDER_KEY) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = RecentsDividerPadding)
+                            .width(RailDividerWidth),
+                        thickness = RailDividerThickness,
+                        color = MaterialTheme.colorScheme.outlineVariant,
+                    )
+                }
             }
             items(state.recentApps, key = { "$RECENT_KEY_PREFIX${it.packageName}" }) { recent ->
                 ShortcutRailItem(
@@ -242,17 +248,20 @@ private fun SidebarShortcutsList(
 
 @Composable
 private fun SidebarRailFooter(
+    showTopDivider: Boolean,
     showAllAppsDrawer: Boolean,
     onToggleAllAppsDrawer: () -> Unit,
     onOpenCustomize: () -> Unit,
 ) {
-    HorizontalDivider(
-        modifier = Modifier
-            .padding(top = FooterDividerTop, bottom = FooterDividerBottom)
-            .width(RailDividerWidth),
-        thickness = RailDividerThickness,
-        color = MaterialTheme.colorScheme.outlineVariant,
-    )
+    if (showTopDivider) {
+        HorizontalDivider(
+            modifier = Modifier
+                .padding(top = FooterDividerTop, bottom = FooterDividerBottom)
+                .width(RailDividerWidth),
+            thickness = RailDividerThickness,
+            color = MaterialTheme.colorScheme.outlineVariant,
+        )
+    }
     val allAppsShape = if (showAllAppsDrawer) RoundedCornerShape(14.dp) else CircleShape
     Surface(
         onClick = onToggleAllAppsDrawer,
